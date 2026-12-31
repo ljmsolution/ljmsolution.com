@@ -8,9 +8,9 @@ location.href='mailto:info@ljmsolution.com?subject='+encodeURIComponent('Website
 const T={bag:{n:1,t:'Bulk bag station',s:'Bag',w:5,h:5},silo:{n:2,t:'Storage silo',s:'Silo',w:8,h:8,c:1},auger:{n:3,t:'Screw auger',s:'',w:12,h:1.5},mixer:{n:4,t:'Mixer',s:'Mixer',w:6,h:3.75},hpu:{n:5,t:'Hydraulic power unit',s:'Power',w:5,h:5},press:{n:6,t:'Compression press',s:'Press',w:8.17,h:6.58},
 binder:{t:'Binder station',s:'Binder',w:5.5,h:4,x:1},cab:{t:'Control cabinet',s:'',w:4,h:1.33,x:1},pallet:{t:'Pallet',s:'Pallet',w:4,h:8,x:1},door:{t:'Overhead door',s:'',w:12.5,h:.8,d:1},post:{t:'Column',s:'',w:1.5,h:1.5,k:1},block:{t:'Blocked area',s:'Blocked',w:10,h:8,k:1}};
 const SW=11.17,SH=4.5,ord=['bag','silo','auger','mixer','hpu','press'];
-const LN=()=>[{k:'bag',x:3.5,y:4,r:0},{k:'silo',x:2,y:11,r:0},{k:'auger',x:10,y:14,r:0},{k:'mixer',x:22,y:13,r:0},{k:'hpu',x:32.5,y:12,r:0},{k:'press',x:20,y:20,r:0}],AB='ABCDEF';
-const D=()=>({W:60,H:50,n:1,a:0,u:[2],p:LN().map(q=>({...q,l:0}))});let nofit=null;
-let S=D(),sel=-1;try{const o=JSON.parse(localStorage.getItem('ljms-floor'));if(o&&Array.isArray(o.p)&&o.p.every(q=>T[q.k]&&isFinite(q.x)&&isFinite(q.y))){if(!Array.isArray(o.u)){o.n=1;o.a=0;o.u=[o.su??2];o.p.forEach(q=>{if(T[q.k].n)q.l=0})}if(o.n>=1&&o.n<=6&&o.u.length==o.n&&o.a<o.n)S=o}}catch(e){}
+const LN=()=>[{k:'bag',x:4.5,y:3,r:0},{k:'silo',x:3,y:10,r:0},{k:'auger',x:11,y:13,r:0},{k:'mixer',x:23,y:12,r:0},{k:'hpu',x:33.5,y:11,r:0},{k:'press',x:21,y:19,r:0}],AB='ABCDEF';
+const D=()=>({W:65,H:60,n:1,a:0,u:[2],p:LN().map(q=>({...q,l:0}))});let nofit=null;
+let S=D(),sel=-1;try{const o=JSON.parse(localStorage.getItem('ljms-floor'));if(o&&Array.isArray(o.p)&&o.p.every(q=>T[q.k]&&isFinite(q.x)&&isFinite(q.y))){if(!Array.isArray(o.u)){o.n=1;o.a=0;o.u=[o.su??2];o.p.forEach(q=>{if(T[q.k].n)q.l=0})}const old=o.n==1&&o.W==60&&o.H==50&&o.p.map(q=>q.k+q.x+','+q.y+','+q.r).join()=='bag3.5,4,0,silo2,11,0,auger10,14,0,mixer22,13,0,hpu32.5,12,0,press20,20,0';if(!old&&o.n>=1&&o.n<=6&&o.u.length==o.n&&o.a<o.n)S=o}}catch(e){}
 const f1=v=>{const a=Math.round(v*12),i=a%12;return Math.floor(a/12)+"'"+(i?i+'"':'')},R2=v=>Math.round(v*2)/2;
 /* a piece's boxes in its own frame, before turning */
 const base=q=>{const t=T[q.k],w=q.w||t.w,h=q.h||t.h;if(q.k!=='press')return{w,h,b:[[0,0,w,h,'bd']]};const su=S.u[q.l||0],L=su==2?SW:0,A=su>=1?SW:0,o=(h-SH)/2,b=[[L,0,w,h,'bd']];if(L)b.push([0,o,SW,SH,'sh']);if(A)b.push([L+w,o,SW,SH,'sh']);return{w:L+w+A,h,b}};
